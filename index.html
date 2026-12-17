@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12D Ангийн Шинэ Жил 🎄</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --burgundy: #5e0b1a;
+      --burgundy-dark: #3a0610;
+      --burgundy-light: #8a152c;
+      --gold: #f5d076;
+      --gold-glow: rgba(245, 208, 118, 0.45);
+      --soft-bg: #8d808c;
+      --glass: rgba(38, 16, 26, 0.62);
+      --glass-border: rgba(245, 208, 118, 0.35);
+      --text-light: #fff9f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-light);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(245, 208, 118, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(94, 11, 26, 0.55), transparent 50%),
+        linear-gradient(160deg, #9a8d98 0%, #6d5c69 45%, #3d222c 100%);
+      position: relative;
+    }
+
+    /* Хэрэв нэг хавтсанд bg.jpg зураг байвал арын фон болгож авна */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      background: url('bg.jpg') center/cover no-repeat;
+      z-index: -2;
+      filter: brightness(0.72) contrast(1.05);
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(38, 14, 22, 0.45) 0%,
+        rgba(30, 10, 18, 0.62) 100%
+      );
+      z-index: -1;
+    }
+
+    /* Цас будрах хэсэг */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: #fff;
+      opacity: 0.85;
+      animation: fall linear infinite;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Үндсэн контейнер */
+    .app {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    /* Нүүр дэлгэц (Intro) */
+    #intro-screen {
+      text-align: center;
+      max-width: 560px;
+      width: 100%;
+      padding: 48px 28px;
+      border-radius: 28px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(245, 208, 118, 0.12);
+      animation: fadeInUp 0.9s ease;
+    }
+
+    .top-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(94, 11, 26, 0.45);
+    }
+
+    #intro-screen h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 8vw, 4.2rem);
+      line-height: 1.1;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px var(--gold-glow);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: #f3e6e8;
+      opacity: 0.92;
+      margin-bottom: 34px;
+      line-height: 1.6;
+    }
+
+    .start-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 48px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #fff9f2;
+      background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy-dark));
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(94, 11, 26, 0.65), 0 0 18px var(--gold-glow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 34px rgba(94, 11, 26, 0.8), 0 0 26px rgba(245, 208, 118, 0.7);
+      background: linear-gradient(135deg, #a31c37, var(--burgundy));
+    }
+
+    .start-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Хөтөлбөрийн дэлгэц */
+    #schedule-screen {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      animation: fadeInUp 0.7s ease;
+    }
+
+    .schedule-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .schedule-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--gold);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .schedule-header p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 18px;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: rgba(38, 16, 26, 0.55);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(94, 11, 26, 0.75);
+    }
+
+    /* Цагнуудын жагсаалт */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .time-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .time-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 15px rgba(245, 208, 118, 0.2);
+    }
+
+    .time-card.active {
+      border-color: var(--gold);
+      background: rgba(66, 12, 26, 0.78);
+    }
+
+    .time-trigger {
+      width: 100%;
+      padding: 18px 22px;
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .time-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .time-pill {
+      display: inline-block;
+      min-width: 120px;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy-dark));
+      border: 1px solid rgba(245, 208, 118, 0.5);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .time-hint {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #f7eef0;
+      opacity: 0.9;
+    }
+
+    .chevron {
+      font-size: 1.1rem;
+      color: var(--gold);
+      transition: transform 0.3s ease;
+    }
+
+    .time-card.active .chevron {
+      transform: rotate(180deg);
+    }
+
+    .time-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 22px;
+      background: rgba(25, 8, 14, 0.42);
+    }
+
+    .time-card.active .time-content {
+      max-height: 420px;
+      padding: 18px 22px 22px;
+      border-top: 1px solid rgba(245, 208, 118, 0.2);
+    }
+
+    .time-content p {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #fff6ed;
+    }
+
+    .sub-list {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-list li {
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #f8e8ea;
+    }
+
+    .footer-note strong {
+      color: var(--gold);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .time-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .time-pill {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+  <div id="snow-container"></div>
+
+  <main class="app">
+    <!-- НҮҮР ДЭЛГЭЦ -->
+    <section id="intro-screen">
+      <div class="top-badge">🎄 Шинэ жилийн баярын хөтөлбөр 🎅</div>
+      <h1>12D АНГИЙН<br>ШИНЭ ЖИЛ</h1>
+      <p class="subtitle">
+        Нэг анги, нэг гэр бүл, нэгэн мартагдашгүй шинэ жил! ❤️<br>
+        Доорх товч дээр дарж баярын хөтөлбөртэй танилцаарай.
+      </p>
+      <button class="start-btn" onclick="openSchedule()">START ✨</button>
+    </section>
+
+    <!-- ХӨТӨЛБӨРИЙН ДЭЛГЭЦ -->
+    <section id="schedule-screen">
+      <button class="back-btn" onclick="goBack()">← Буцах</button>
+      <div class="schedule-header">
+        <h2>🎄 12D Баярын Хөтөлбөр</h2>
+        <p>Цаг дээр дарж тухайн цагийн хөтөлбөрийг харна уу</p>
+      </div>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="footer-note">
+        ✨ Ингээд бидний сэтгэл гарган бэлдсэн шинэ жилийн хөтөлбөр маань өндөрлөнө.<br>
+        Харин үүний дараа хүн бүр өөрийн хүссэн зүйлээ хийж, найзуудтайгаа хөгжилдөн, мартагдашгүй дурсамж бүтээх боломжтой.<br><br>
+        <strong>Нэг анги, нэг гэр бүл, нэгэн мартагдашгүй шинэ жил! ❤️🎄</strong>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const scheduleData = [
+      {
+        time: "12:30",
+        label: "Өдрийн хоол & Бэлтгэл",
+        description: "Өдрийн хоолоо идэж дуусаад, дараагийн үйл ажиллагаандаа бэлтгэнэ."
+      },
+      {
+        time: "13:00 – 14:30",
+        label: "Гадаах үйл ажиллагаа",
+        description: "Гадаах хөгжилтэй үйл ажиллагаа эхэлнэ. Бид хамтдаа хөгжилдөж, дурсамж бүтээсээр 14:30 цагт дуусгана."
+      },
+      {
+        time: "14:30 – 16:00",
+        label: "Гоёх, бэлдэх цаг",
+        description: "Өөрсдийгөө бэлдэж, гоёж гоодон, шинэ жилийн баяртаа хамгийн үзэсгэлэнтэй, цоглог төрхөөрөө хүрэлцэн ирээрэй. ❤️"
+      },
+      {
+        time: "16:00 – 18:00",
+        label: "Үндсэн баярын хөтөлбөр",
+        description: "Шинэ жилийн үндсэн үйл ажиллагаа эхэлнэ:",
+        items: [
+          "🎄 Баярын нээлт",
+          "🍽️ Хамтдаа хооллох цаг",
+          "🤍 Цагаан бүжиг",
+          "❤️ Улаан бүжиг",
+          "🌟 Авьяаслаг сурагчдын үзүүлбэр",
+          "👑 Ангийн ханхүү, гүнжийг тодруулах ёслол"
+        ]
+      },
+      {
+        time: "18:00 – 18:30",
+        label: "Амралт & Бэлтгэл",
+        description: "Үндсэн үйл ажиллагаа өндөрлөж, амарч дараагийн хөтөлбөртөө бэлтгэнэ."
+      },
+      {
+        time: "18:30 – 21:00",
+        label: "Сурагчдын хөгжилтэй цаг",
+        description: "Зөвхөн сурагчдын оролцоотой хөгжилтэй үйл ажиллагаа эхэлнэ. Энэ хугацаанд эцэг эхчүүд болон багш нар маань түр амарч болно."
+      },
+      {
+        time: "21:10",
+        label: "Дэнлүү хөөргөх & Pajama Party",
+        description: "Гадаа гарч дэнлүү хөөргөн, шинэ жилийн хүслээ шивнээд, буцаж орж ирэн PAJAMA PARTY-гаа эхлүүлнэ. 🎉",
+        items: [
+          "💌 Ангийн багш маань сурагч бүрд зориулсан сэтгэлийн үгтэй захиагаа гардуулна.",
+          "🎁 Мөн Monita бэлэг солилцож, ангийнхаа онцгой сурагчдыг тодруулан, бэлэг гардуулна."
+        ]
+      }
+    ];
+
+    const timelineEl = document.getElementById("timeline");
+
+    scheduleData.forEach((slot) => {
+      const card = document.createElement("div");
+      card.className = "time-card";
+
+      const listHtml = slot.items
+        ? `<ul class="sub-list">${slot.items.map(i => `<li>${i}</li>`).join("")}</ul>`
+        : "";
+
+      card.innerHTML = `
+        <button class="time-trigger" type="button">
+          <div class="time-left">
+            <span class="time-pill">${slot.time}</span>
+            <span class="time-hint">${slot.label}</span>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="time-content">
+          <p>${slot.description}</p>
+          ${listHtml}
+        </div>
+      `;
+
+      const trigger = card.querySelector(".time-trigger");
+      trigger.addEventListener("click", () => {
+        const isOpen = card.classList.contains("active");
+        document.querySelectorAll(".time-card").forEach(c => c.classList.remove("active"));
+        if (!isOpen) card.classList.add("active");
+      });
+
+      timelineEl.appendChild(card);
+    });
+
+    function openSchedule() {
+      document.getElementById("intro-screen").style.display = "none";
+      document.getElementById("schedule-screen").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      document.getElementById("schedule-screen").style.display = "none";
+      document.getElementById("intro-screen").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Цас будрах эффект
+    const snowContainer = document.getElementById("snow-container");
+    const flakes = ["❄", "❅", "✦", "•"];
+    for (let i = 0; i < 42; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (Math.random() * 14 + 8) + "px";
+      flake.style.animationDuration = (Math.random() * 8 + 6) + "s";
+      flake.style.animationDelay = (Math.random() * 10) + "s";
+      flake.style.opacity = (Math.random() * 0.6 + 0.3).toFixed(2);
+      snowContainer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
